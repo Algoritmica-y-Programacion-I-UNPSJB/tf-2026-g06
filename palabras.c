@@ -57,14 +57,14 @@ int cargarPalabras(Palabra palabras[], int capacidad) {
 Palabra elegirPalabra(Palabra palabras[], int cantidad, Dificultad dificultad) { //SE ELIGE ALEATORIAMENTE UN TEMA Y UN NUMERO DE LA PALABRA
     Tema temaAleatorio = rand () % 3 + 1;
     int numeroAleatorio = rand () % 5 + 1;
-    Palabra vacia = {0};     // SE CREA UNA PALABRA VACIA POR LAS DUDAS SI NO DEVUELVE NADA
+    Palabra vacia = {0};
 
     for (int i = 0; i < cantidad; i++) {
         if (palabras[i].numero == numeroAleatorio && palabras[i].dificultad == dificultad && palabras[i].tema == temaAleatorio) {
             return palabras[i]; // DEVUELVE LA PALABRA QUE TENGA LAS CARACTERISTICAS QUE SE ELIGIERON ALEATORIAMENTE
         }
     }
-    return vacia;  // HAY QUE COMPROBAR DESPUES QUE DEVUELVE
+    return vacia;
 }
 Tema obtenerPista(Palabra palabra) {
     return palabra.tema;  // DEVUELVE EL TEMA DE LA PALABRA PARA UTLIZAR LA PISTA
