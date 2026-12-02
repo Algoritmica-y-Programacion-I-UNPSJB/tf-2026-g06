@@ -94,7 +94,7 @@ void procesarLetra(EstadoJuego *juego, char letra) {
 
   juego->letrasUsadas[juego->cantidadLetrasUsadas] = letra; //  Guarda la letra ingresada
   juego->cantidadLetrasUsadas++; // Incrementa la cantidad de letras usadas para registrar la letra
-  juego->intentosUsados++;
+  
 
   // Comprueba si la letra aparece en la palabra elegida
   if(comprobarLetra(juego->palabraElegida.palabra, juego->progreso, letra)) {
@@ -106,6 +106,7 @@ void procesarLetra(EstadoJuego *juego, char letra) {
     }
 
   } else {
+    juego->intentosUsados++;
     juego->intentosRestantes--; // Si la letra no esta en la palabra, se descuenta un intento
 
     // Comprueba si el jugador se quedo sin intentos
